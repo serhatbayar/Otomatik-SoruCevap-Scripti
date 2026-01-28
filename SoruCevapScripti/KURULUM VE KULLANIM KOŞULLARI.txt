@@ -1,0 +1,36 @@
+MERHABALAR,
+
+ÖNCELİKLE TÜM TOSYALARI TEK TEK AÇIN VE "SİTEADRESİN" KISMINI KENDİ SİTE ADRESİNİZ İLE DEĞİŞTİRİN. TÜM DOSYALARDA BU İŞLEMİ YAPIN. (İNDEX.PHP, .HTACCESS, CATEGORİ.PHP VS.)
+
+CONFİG.PHP DOSYASINDA BULUNAN DB KULLANICI ADI VE PAROLANIZI GİRİN. AYRICA OPENAI_API_KEY ADRESİNİZİ DE BU KISIMDA BULUNAN İLGİLİ ALANA EKLEYİN. 
+
+ADMİN DOSYASI İÇİNDE BULUNAN İNDEX.PHP DOSYASINDA ADMİN KULLANICI ADI VE PAROLA MEVCUT. BUNU DEĞİŞTİREBİLİRSİNİZ. ROOT KULLANICI: admin ŞİFRE: admin123  BUNLARI HEM ADMİN İNDEX DOSYASINDA HEMDE SQL ADMİN KISMINDAN EŞ ZAMANLI GÜNCELLEYİN. 
+
+SORU VE CEVAP PROMTUNUZUN SAĞLIKLI ÇALIŞMASI İÇİN ADMİN KLASÖRÜ İÇİNDE BULUNAN İNDEX.PHP DOSYASINDA PROMP KATEGORİLERİ MEVCUT. ONLARI DEĞİŞTİREBİLİRSİNİZ. 
+
+ÖRNEK BU KISIMLARDAKİ PROMT YAZILARINI KENDİ İÇERİĞİNİZE GÖRE DEĞİŞTİREBİLİRSİNİZ. 
+
+: // Tüm Kategorilerin Listesi
+$categories = [
+    "Güzel Sözler", "Aşk Sözleri",   
+
+function generateCategoryContent($categoryName, $count = 10) {
+    $apiKey = OPENAI_API_KEY;
+    $prompt = "Bana '$categoryName' kategorisinde, birbirinden farklı, etkileyici ve özgün $count adet söz veya mesaj ver. Format Sadece JSON: [{\"quote\": \"...\", \"author\": \"...\"}]";
+
+    $data = [
+        "model" => "gpt-4o-mini",
+        "messages" => [
+            ["role" => "system", "content" => "Saf JSON döndüren bir içerik editörüsün. Asla metin ekleme, sadece JSON verisi döndür."],
+            ["role" => "user", "content" => $prompt]
+        ],
+        "response_format" => ["type" => "json_object"]
+    ];
+
+BAŞTADA DEDİĞİM GİBİ TÜM DOSYALARI AÇIN VE SİTEADRESİN.com GÖRDÜĞÜN YERE KENDİ WEB SİTENİ YAZ. İŞLEM BU KADAR. GÖZDEN KAÇIRDIĞIM BİR YER OLURSA KUSURA BAKMAYIN ARKADAŞLAR. KOLAY GELSİN. 
+
+NOT:Kötü Amaçlı Kullanım Uyarısı (Disclaimer)
+
+TR: Bu yazılım tamamen eğitim ve bilgi paylaşımı amacıyla geliştirilmiştir. Sistemin; spam içerik üretimi, yanıltıcı bilgi yayılması, OpenAI servis şartlarının ihlali veya üçüncü şahısların haklarını zedeleyecek şekilde kötü amaçlarla kullanılması kesinlikle yasaktır. Bu aracın kullanımından doğabilecek her türlü hukuki ve etik sorumluluk doğrudan kullanıcıya aittir. Geliştirici, yazılımın yanlış kullanımından sorumlu tutulamaz.
+
+EN: This software is developed strictly for educational and informational purposes. Malicious use of the system for generating spam, spreading misinformation, violating OpenAI Terms of Service, or infringing upon the rights of third parties is strictly prohibited. All legal and ethical responsibilities arising from the use of this tool belong solely to the user. The developer assumes no liability for any misuse of the software.

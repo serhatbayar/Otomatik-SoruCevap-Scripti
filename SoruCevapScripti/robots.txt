@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /config.php
+Disallow: /ajax_load.php
+Disallow: /functions.php
+Allow: /
+Sitemap: https://SİTEADRESİN.com/sitemap.xml
